@@ -1,0 +1,186 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #b9e0f5;
+  color: #10304a;
+  margin: 0;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+}
+
+h1 {
+  color: #0b4a7a;
+}
+
+.panel {
+  background-color: #f2f9fe;
+  border: 1px solid #5b9bc4;
+  border-top: 4px solid #1f6fa8;
+  padding: 20px;
+  margin-bottom: 1rem;
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  font-size: 1rem;
+  background-color: #ffffff;
+  color: #10304a;
+  border: 1px solid #5b9bc4;
+}
+
+button {
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: bold;
+  background-color: #1f6fa8;
+  color: #ffffff;
+  border: 2px solid #1f6fa8;
+  cursor: pointer;
+}
+
+button:disabled {
+  background-color: #c9d6df;
+  border-color: #c9d6df;
+  color: #46596a;
+  cursor: not-allowed;
+}
+
+#message,
+#partyMessage {
+  color: #a30000;
+  font-weight: bold;
+  min-height: 1.5em;
+  margin-bottom: 0;
+}
+
+#addLoot {
+  margin-top: 5px;
+}
+
+/* Loot list columns */
+#lootRows {
+  display: contents;
+}
+
+.loot-table {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1fr 1.5fr;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.loot-header {
+  font-weight: 600;
+  border-bottom: 2px solid #5b9bc4;
+  padding-bottom: 0.25rem;
+}
+
+.loot-row {
+  display: contents;
+}
+
+.loot-cell {
+  padding: 0.25rem 0;
+}
+
+.loot-cell button {
+  width: 100%;
+  padding: 6px;
+  font-size: 0.9rem;
+  background-color: #ffffff;
+  color: #a30000;
+  border: 2px solid #a30000;
+}
+
+.total-row {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid #5b9bc4;
+  font-weight: bold;
+}
+
+/* Split panel spacing */
+#splitLoot {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.result-line {
+  margin: 0 0 16px 0;
+  font-weight: bold;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .panel {
+    margin-bottom: 0;
+  }
+
+  .logic-panel {
+    grid-column: span 2;
+  }
+}
+/* Reset All: a destructive action, so it is visually distinct from the blue primary buttons */
+#resetAll {
+  display: block; /* always on its own line, whether or not the results are showing */
+  background-color: #ffffff;
+  color: #a30000;
+  border: 2px solid #a30000;
+}
+
+#resetAll:hover,
+#resetAll:focus-visible {
+  background-color: #a30000;
+  color: #ffffff;
+}
+
+/* Server sync panel */
+.sync-panel button {
+  margin: 0 8px 8px 0;
+}
+
+.sync-status {
+  font-weight: bold;
+  min-height: 1.5em;
+  margin: 8px 0 0 0;
+}
+
+.sync-status.success {
+  color: #0a6b2d;
+}
+
+.sync-status.error {
+  color: #a30000;
+}
+
+@media (min-width: 768px) {
+  .sync-panel {
+    grid-column: span 2;
+  }
+}

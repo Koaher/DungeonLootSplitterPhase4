@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Khoa Vu Tran">
+  <title>Dungeon Loot Splitter</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Dungeon Loot Splitter</h1>
+  </header>
+
+  <main class="layout">
+    <section class="panel party-panel" aria-labelledby="partyHeading">
+      <h2 id="partyHeading">Party Setup</h2>
+      <div class="field">
+        <label for="partySize">Number of Party Members:</label>
+        <input type="number" id="partySize" min="1" step="1" required>
+      </div>
+      <p id="partyMessage" class="status" role="status"></p>
+    </section>
+
+    <section class="panel add-panel" aria-labelledby="addHeading">
+      <h2 id="addHeading">Add Loot</h2>
+      <div class="field">
+        <label for="lootName">Loot Name:</label>
+        <input type="text" id="lootName" required>
+      </div>
+      <div class="field">
+        <label for="lootValue">Loot Value:</label>
+        <input type="number" id="lootValue" min="0" step="0.01" required>
+      </div>
+      <div class="field">
+        <label for="lootQuantity">Quantity:</label>
+        <input type="number" id="lootQuantity" min="1" step="1" required>
+      </div>
+      <button type="button" id="addLoot" class="btn">Add Loot</button>
+      <p id="message" class="error" role="alert"></p>
+    </section>
+
+    <section class="panel list-panel" aria-labelledby="listHeading">
+      <h2 id="listHeading">Loot List</h2>
+
+      <div id="noLootMessage">No loot added</div>
+
+      <div class="loot-table" id="lootTable">
+        <div class="loot-header">Name</div>
+        <div class="loot-header">Value</div>
+        <div class="loot-header">Quantity</div>
+        <div class="loot-header">Remove</div>
+
+        <div id="lootRows"></div>
+      </div>
+
+      <div class="total-row" id="listTotalRow">
+        Total Loot: $<span id="listTotal">0.00</span>
+      </div>
+    </section>
+
+    <section class="panel split-panel" aria-labelledby="splitHeading">
+      <h2 id="splitHeading">Split Loot</h2>
+      <button type="button" id="splitLoot" class="btn">Split Loot</button>
+      <div id="splitResults" class="results">
+        <p class="result-line">Total Loot: $<span id="splitTotal">0.00</span></p>
+        <p class="result-line">Loot Per Party Member: $<span id="perMember">0.00</span></p>
+      </div>
+      <button type="button" id="resetAll" class="btn">Reset All</button>
+    </section>
+
+    <section class="panel sync-panel" aria-labelledby="syncHeading">
+      <h2 id="syncHeading">Server Sync</h2>
+      <button type="button" id="syncToServer" class="btn">Sync to Server</button>
+      <button type="button" id="loadFromServer" class="btn">Load from Server</button>
+      <p id="syncMessage" class="sync-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel logic-panel" aria-labelledby="logicHeading">
+      <h2 id="logicHeading">Logic Explanation</h2>
+      <p>The loot array is the single source of truth. The list, both totals, and the per-member share are all calculated from it, so the page never disagrees with itself.</p>
+      <p>Quantity lets one item stand for several copies. Each item stores a name, value, and quantity, and is worth value times quantity.</p>
+      <p>updateUI() calculates the totals and renders the screen. addLoot(), removeLoot(), the party size box, and Split Loot all call it, so no extra click is needed.</p>
+      <p>The app also remembers its data. After every valid change, saveState() stores the loot and party size in localStorage. When the page loads, restoreState() checks the saved data and loads only valid items, then updateUI() draws them. Reset All clears the memory and the saved data.</p>
+      <p>Sync to Server sends a copy of the state to the server and changes nothing locally. Load from Server fetches saved state, validates every item and the party size first, and only then assigns it to memory, calls saveState(), and calls updateUI(). If anything is invalid or the request fails, the current state is left alone. The server is storage, not the source of truth.</p>
+      <p>State controls what the user sees. With no loot, results are hidden and Split Loot is disabled. With a bad party size, only the list total shows. With both valid, results appear and the button works.</p>
+    </section>
+  </main>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
